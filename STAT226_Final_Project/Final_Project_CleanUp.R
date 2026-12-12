@@ -98,8 +98,7 @@ stocks <- fin |>
   select(Symbol, Name, Sector, earn_yield, div_yield,
          log_mktcap, log_ps, log_pb, range52)
 
-# negative price/book gives NaN when we take the log,
-# so check for missing values and drop those rows
+# 8 companies have missing price/book, so we drop those rows
 
 colSums(is.na(stocks))
 
