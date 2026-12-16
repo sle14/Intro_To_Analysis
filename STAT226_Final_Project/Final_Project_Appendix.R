@@ -474,6 +474,11 @@ stocks_k4 <- stocks_full |>
   mutate(cluster = stock_clusters4)
 
 stocks_k4 |>
+  mutate(cluster = recode(cluster,
+                          "1" = "Value",
+                          "2" = "Money-losers",
+                          "3" = "Growth",
+                          "4" = "Income")) |>
   group_by(cluster) |>
   summarize(n = n(), across(earn_yield:beta, median)) |>
   print(width = Inf)
